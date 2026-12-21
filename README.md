@@ -1,22 +1,28 @@
 <div align="center">
 
 <!-- HERO BANNER -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:042f2e,45:077839,100:09A750&height=210&section=header&text=Mobile%20JKN%20Sentiment%20Intelligence&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Analisis%20Sentimen%20Google%20Play%20Store%20%7C%20Hybrid%20Labeling%2C%20TF-IDF%20Bigram%20%26amp%3B%20Multinomial%20Naive%20Bayes&descAlignY=58&descSize=14" width="100%" alt="Mobile JKN Sentiment Intelligence Banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:042f2e,45:077839,100:09A750&height=210&section=header&text=Mobile%20JKN%20Sentiment%20Intelligence&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Google%20Play%20Store%20Sentiment%20Analysis%20%7C%20Hybrid%20Labeling%2C%20TF-IDF%20Bigram%20%26amp%3B%20Multinomial%20Naive%20Bayes&descAlignY=58&descSize=14" width="100%" alt="Mobile JKN Sentiment Intelligence Banner" />
+
 <br />
+
+<!-- LANGUAGE SWITCHER -->
+<p>
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README.id.md">Bahasa Indonesia</a>
+</p>
 
 <!-- PRIMARY CTA & KEY METRICS -->
 <p>
   <a href="https://dashboard-mobilejkn.streamlit.app/" target="_blank">
     <img src="https://img.shields.io/badge/LIVE_DASHBOARD-OPEN_APP-09A750?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Streamlit Dashboard" />
   </a>
-  <a href="#evaluasi-dan-hasil-model">
+  <a href="#model-evaluation-and-results">
     <img src="https://img.shields.io/badge/TEST_ACCURACY-94.38%25-0F172A?style=for-the-badge&logo=scikitlearn&logoColor=09A750" alt="Test Accuracy 94.38%" />
   </a>
-  <a href="#evaluasi-dan-hasil-model">
+  <a href="#model-evaluation-and-results">
     <img src="https://img.shields.io/badge/ROC--AUC-0.965-0F172A?style=for-the-badge&logo=plotly&logoColor=10B981" alt="ROC-AUC 0.965" />
   </a>
-  <a href="#ringkasan-dataset">
-    <img src="https://img.shields.io/badge/CORPUS-59.980_REVIEWS-0F172A?style=for-the-badge&logo=googleplay&logoColor=white" alt="59.980 Labeled Reviews" />
+  <a href="#dataset-summary">
+    <img src="https://img.shields.io/badge/CORPUS-59%2C980_REVIEWS-0F172A?style=for-the-badge&logo=googleplay&logoColor=white" alt="59,980 Labeled Reviews" />
   </a>
 </p>
 
@@ -33,66 +39,66 @@
 
 <!-- NAVIGATION -->
 <p>
-  <a href="#tentang-proyek"><strong>Tentang Proyek</strong></a> &nbsp;/&nbsp;
-  <a href="#arsitektur-dan-metodologi-kdd"><strong>Metodologi KDD</strong></a> &nbsp;/&nbsp;
-  <a href="#ringkasan-dataset"><strong>Dataset</strong></a> &nbsp;/&nbsp;
-  <a href="#evaluasi-dan-hasil-model"><strong>Evaluasi Model</strong></a> &nbsp;/&nbsp;
-  <a href="#fitur-dashboard-interaktif"><strong>Fitur Dashboard</strong></a> &nbsp;/&nbsp;
-  <a href="#instalasi-dan-cara-menjalankan"><strong>Instalasi</strong></a> &nbsp;/&nbsp;
-  <a href="#informasi-akademik-dan-penulis"><strong>Sitasi</strong></a>
+  <a href="#about-the-project"><strong>About</strong></a> &nbsp;/&nbsp;
+  <a href="#kdd-architecture-and-methodology"><strong>KDD Methodology</strong></a> &nbsp;/&nbsp;
+  <a href="#dataset-summary"><strong>Dataset</strong></a> &nbsp;/&nbsp;
+  <a href="#model-evaluation-and-results"><strong>Evaluation</strong></a> &nbsp;/&nbsp;
+  <a href="#interactive-dashboard-features"><strong>Dashboard</strong></a> &nbsp;/&nbsp;
+  <a href="#installation-and-usage"><strong>Installation</strong></a> &nbsp;/&nbsp;
+  <a href="#academic-information-and-citation"><strong>Citation</strong></a>
 </p>
 
 </div>
 
 ---
 
-## Tentang Proyek
+## About the Project
 
-**Analisis Sentimen Ulasan Pengguna Aplikasi Mobile JKN (BPJS Kesehatan) pada Google Play Store dengan Algoritma Naive Bayes Classifier Menggunakan Python** merupakan proyek penelitian skripsi (S-1 Teknologi Informasi, Institut Teknologi dan Bisnis Ahmad Dahlan Jakarta) yang diimplementasikan secara *end-to-end* menjadi **Dashboard Intelijen Sentimen Interaktif berbasis Streamlit**.
+**Sentiment Analysis of Mobile JKN (BPJS Kesehatan) User Reviews on Google Play Store Using the Naive Bayes Classifier Algorithm in Python** is an undergraduate thesis project (B.Sc. in Information Technology, Institut Teknologi dan Bisnis Ahmad Dahlan Jakarta) implemented end-to-end as an **Interactive Sentiment Intelligence Dashboard built with Streamlit**.
 
-Sebagai kanal digital resmi BPJS Kesehatan yang melayani lebih dari **284,69 juta peserta** dengan lebih dari **50 juta unduhan** di Google Play Store, aplikasi **Mobile JKN** menerima puluhan ribu ulasan pengguna setiap tahunnya. Volume data yang tinggi membuat pemantauan keluhan teknis—seperti kendala *login*, kegagalan pengiriman kode OTP, hingga verifikasi wajah—tidak efektif bila dilakukan secara manual.
+As the official digital service channel of Indonesia's national health insurance provider (BPJS Kesehatan), serving over **284.69 million participants** with more than **50 million downloads** on Google Play Store, **Mobile JKN** receives tens of thousands of user reviews every year. This high volume makes manual monitoring of technical complaints (such as login failures, OTP delivery issues, and face verification errors) impractical.
 
 > [!IMPORTANT]
-> **Kontribusi Utama Penelitian**
-> Pendekatan analisis sentimen konvensional umumnya hanya mengandalkan **rating bintang** (padahal ulasan bintang 4–5 kerap tetap memuat keluhan eksplisit) serta pembobotan **Unigram** (kata tunggal) yang memutus konteks frasa keluhan. Proyek ini menyelesaikan kedua celah tersebut melalui:
-> 1. **Skema *Hybrid Labeling*** — memadukan *Rating* bintang dengan verifikasi **InSet Lexicon** yang telah dikoreksi skornya khusus domain layanan kesehatan, dilengkapi penanganan **kata negasi/kontras** dan **frasa negatif tetap**.
-> 2. **Pembobotan *TF-IDF Bigram*** — menangkap pasangan dua kata berurutan (`"tidak bisa"`, `"kode otp"`, `"verifikasi wajah"`, `"sangat membantu"`) untuk mempertahankan konteks keluhan maupun apresiasi.
-> 3. **Implementasi *End-to-End*** — model klasifikasi ringan tanpa ketergantungan GPU (`MultinomialNB`) yang terintegrasi langsung ke aplikasi web interaktif dengan fitur *batch prediction* (`.xlsx`) dan pembuatan laporan otomatis (`.pdf` & `.xlsx`).
+> **Key Research Contributions**
+> Conventional sentiment analysis pipelines often rely solely on **star ratings** (even though 4-5 star reviews frequently contain explicit complaints) and **Unigram** weighting (single words that break complaint phrase context). This project addresses both gaps through:
+> 1. **Hybrid Labeling Scheme:** Combines star ratings with a domain-adjusted **InSet Lexicon** tailored for healthcare services, supported by **negation/contrast handling** and **fixed negative phrase rules**.
+> 2. **TF-IDF Bigram Vectorization:** Captures consecutive two-word phrases (`"tidak bisa"`, `"kode otp"`, `"verifikasi wajah"`, `"sangat membantu"`) to preserve the context of both complaints and praise.
+> 3. **End-to-End Implementation:** Deploys a lightweight, GPU-free classifier (`MultinomialNB`) directly into an interactive web app featuring **batch prediction** (`.xlsx`) and automated report generation (`.pdf` & `.xlsx`).
 
 <br />
 
 <div align="center">
 
-| Total Ulasan Mentah | Dataset Bersih Berlabel | Dimensi Fitur TF-IDF | Akurasi Data Uji | Recall / F1-Score | Skor ROC-AUC |
+| Raw Reviews Scraped | Clean Labeled Dataset | TF-IDF Feature Space | Test Accuracy | Recall / F1-Score | ROC-AUC Score |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`63.766`** | **`59.980`** | **`15.000`** | **`94,38%`** | **`98,89%` / `94,86%`** | **`0,965`** |
-| <sub>Jan 2025 – Jan 2026</sub> | <sub>52,47% Positif · 47,53% Negatif</sub> | <sub>Bigram · Norm L2</sub> | <sub>Selisih Train–Test 0,73%</sub> | <sub>11.996 Data Uji</sub> | <sub>Validasi Jun 2026: 93,74%</sub> |
+| **`63,766`** | **`59,980`** | **`15,000`** | **`94.38%`** | **`98.89%` / `94.86%`** | **`0.965`** |
+| <sub>Jan 2025 - Jan 2026</sub> | <sub>52.47% Positive · 47.53% Negative</sub> | <sub>Bigram · L2 Norm</sub> | <sub>Train-Test Gap 0.73%</sub> | <sub>11,996 Test Samples</sub> | <sub>Jun 2026 Validation: 93.74%</sub> |
 
 </div>
 
 ---
 
-## Arsitektur dan Metodologi KDD
+## KDD Architecture and Methodology
 
-Seluruh alur penelitian disusun mengikuti kerangka kerja ***Knowledge Discovery in Database* (KDD)**, mulai dari akuisisi data mentah di Google Play Store hingga *deployment* dashboard prediksi interaktif:
+The entire workflow follows the ***Knowledge Discovery in Database* (KDD)** framework, from raw Google Play Store data acquisition to interactive dashboard deployment:
 
 ```mermaid
 flowchart TD
-    A["Scraping Google Play Store<br/>63.766 Ulasan (Jan 2025 - Jan 2026)"] --> B["EDA & Filter Bahasa (langdetect)<br/>63.463 Ulasan Bahasa Indonesia"]
-    B --> C["Text Pre-processing (6 Tahap)<br/>Case Folding · Cleansing · Normalisasi · Tokenizing · Stopword · Selective Stemming<br/>62.878 Ulasan Bersih"]
-    C --> D{"Skema Hybrid Labeling"}
-    D -->|"Rating 1 - 2"| E["Label Negatif"]
-    D -->|"Rating 3 - 5"| F["Verifikasi InSet Lexicon<br/>Koreksi Skor Domain + Negasi <= 2 Kata"]
-    F -->|"Skor > 0"| G["Label Positif"]
-    F -->|"Skor < 0"| E
-    F -->|"Skor = 0"| H["Dibuang (2.898 Noise / Netral)"]
-    E --> I["Dataset Berlabel Final<br/>59.980 Ulasan (52,47% Positif | 47,53% Negatif)"]
+    A["Google Play Store Scraping<br/>63,766 Reviews (Jan 2025 - Jan 2026)"] --> B["EDA and Language Filtering (langdetect)<br/>63,463 Indonesian Reviews"]
+    B --> C["Text Pre-processing (6 Stages)<br/>Case Folding, Cleansing, Normalization, Tokenizing, Stopwords, Selective Stemming<br/>62,878 Clean Reviews"]
+    C --> D{"Hybrid Labeling Scheme"}
+    D -->|Rating 1 - 2| E["Negative Label"]
+    D -->|Rating 3 - 5| F["InSet Lexicon Verification<br/>Domain Score Adjustment + Negation max 2 Words"]
+    F -->|Positive Score| G["Positive Label"]
+    F -->|Negative Score| E
+    F -->|Score 0| H["Removed (2,898 Noise / Neutral)"]
+    E --> I["Final Labeled Dataset<br/>59,980 Reviews (52.47% Positive, 47.53% Negative)"]
     G --> I
-    I --> J["Ekstraksi Fitur TF-IDF Bigram<br/>ngram=(2,2) · max_features=15.000 · norm=L2"]
-    J --> K["Stratified Train-Test Split (80 : 20)<br/>47.984 Data Latih | 11.996 Data Uji"]
-    K --> L["Multinomial Naive Bayes<br/>alpha = 1.0 (Laplace Smoothing)"]
-    L --> M["Evaluasi Kinerja Model<br/>Akurasi 94,38% · F1-Score 94,86% · ROC-AUC 0,965"]
-    M --> N["Streamlit Sentiment Intelligence Dashboard<br/>5 Modul Visualisasi + Prediksi Batch XLSX & Laporan PDF"]
+    I --> J["TF-IDF Bigram Feature Extraction<br/>ngram (2, 2), max_features 15,000, L2 norm"]
+    J --> K["Stratified Train-Test Split (80 : 20)<br/>47,984 Training, 11,996 Testing"]
+    K --> L["Multinomial Naive Bayes<br/>alpha 1.0 (Laplace Smoothing)"]
+    L --> M["Model Performance Evaluation<br/>Accuracy 94.38%, F1-Score 94.86%, ROC-AUC 0.965"]
+    M --> N["Streamlit Sentiment Intelligence Dashboard<br/>5 Visualization Modules, Batch XLSX Prediction, PDF Reports"]
 
     style A fill:#0f172a,stroke:#334155,color:#f8fafc
     style I fill:#064e3b,stroke:#10b981,color:#ffffff
@@ -100,48 +106,48 @@ flowchart TD
     style N fill:#09A750,stroke:#ffffff,color:#ffffff
 ```
 
-### Rincian Teknis Pipeline
+### Technical Pipeline Details
 
 <details>
-<summary><strong>01. Enam Tahap Text Pre-processing (<code>preprocessing.py</code>)</strong></summary>
+<summary><strong>01. Six-Stage Indonesian Text Pre-processing (<code>preprocessing.py</code>)</strong></summary>
 
 <br />
 
-| Tahap | Implementasi Teknis | Contoh Transformasi |
+| Stage | Technical Implementation | Example Transformation |
 | :--- | :--- | :--- |
-| **1. Case Folding** | Konversi seluruh karakter teks menjadi huruf kecil (`.lower()`) | `"SCAN MUKA GAGAL MULU"` → `"scan muka gagal mulu"` |
-| **2. Cleansing** | Regex untuk menghapus URL, `@mention`, `#hashtag`, angka, simbol, tanda baca, dan `3.477` karakter emoji | `"bagus banget! ..."` → `"bagus banget"` |
-| **3. Normalisasi** | Kamus *Colloquial Indonesian Lexicon* (`kamus_alay.csv`) + kamus domain tambahan (`satset` → `cepat`, `apk` → `aplikasi`, `gk/ga/ngga` → `tidak`) + frasa khusus (`log out` → `logout`) | `"knp gak bs login apk nya"` → `"kenapa tidak bisa login aplikasi nya"` |
-| **4. Tokenizing** | Pemecahan kalimat menjadi daftar token kata menggunakan `NLTK word_tokenize` (`punkt`) | `["kenapa", "tidak", "bisa", "login", "aplikasi", "nya"]` |
-| **5. Stopword Removal** | Stopword `PySastrawi` dikurangi **Whitelist** kata negasi, sentimen, & teknis (`tidak`, `bukan`, `gagal`, `login`, `otp`, `wajah`, `mudah`) + *stopword tambahan* (`nya`, `sih`, `deh`, `wkwk`) | `["kenapa", "tidak", "bisa", "login", "aplikasi"]` |
-| **6. Selective Stemming** | `PySastrawi` dengan `@lru_cache` dan daftar **`kata_lindungi`** (`mempersulit`, `bermasalah`, `mempermudah`, `bermanfaat`, `perbaikan`, `gangguan`) agar makna sentimen tidak hilang | `"nonaktifkan"` → `"nonaktif"`, sedangkan `"bermasalah"` tetap utuh |
+| **1. Case Folding** | Converts all characters to lowercase (`.lower()`) | `"SCAN MUKA GAGAL MULU"` → `"scan muka gagal mulu"` |
+| **2. Cleansing** | Regex removal of URLs, `@mentions`, `#hashtags`, digits, symbols, punctuation, and `3,477` emoji characters | `"bagus banget! ..."` → `"bagus banget"` |
+| **3. Normalization** | *Colloquial Indonesian Lexicon* (`kamus_alay.csv`) + domain slang dictionary (`satset` → `cepat`, `apk` → `aplikasi`, `gk/ga/ngga` → `tidak`) + compound phrases (`log out` → `logout`) | `"knp gak bs login apk nya"` → `"kenapa tidak bisa login aplikasi nya"` |
+| **4. Tokenizing** | Splits sentences into word tokens using `NLTK word_tokenize` (`punkt`) | `["kenapa", "tidak", "bisa", "login", "aplikasi", "nya"]` |
+| **5. Stopword Removal** | `PySastrawi` stopwords minus a **Whitelist** of negation, sentiment, and technical terms (`tidak`, `bukan`, `gagal`, `login`, `otp`, `wajah`, `mudah`) + custom fillers (`nya`, `sih`, `deh`, `wkwk`) | `["kenapa", "tidak", "bisa", "login", "aplikasi"]` |
+| **6. Selective Stemming** | `PySastrawi` with `@lru_cache` and a protected-word list **`kata_lindungi`** (`mempersulit`, `bermasalah`, `mempermudah`, `bermanfaat`, `perbaikan`, `gangguan`) to preserve sentiment polarity | `"nonaktifkan"` → `"nonaktif"`, while `"bermasalah"` stays intact |
 
 </details>
 
 <details>
-<summary><strong>02. Skema Hybrid Labeling & Koreksi Skor Domain Kesehatan</strong></summary>
+<summary><strong>02. Hybrid Labeling Scheme & Healthcare Domain Score Calibration</strong></summary>
 
 <br />
 
-Karena **InSet Lexicon** dibangun dari data *microblog* (Twitter), sejumlah kata memiliki polaritas yang menyimpang ketika diterapkan pada ulasan layanan kesehatan. Melalui audit distribusi kemunculan kata pada kelompok Rating 1–2 dibanding Rating 5, diterapkan koreksi skor berikut:
+Because **InSet Lexicon** was built from microblog (Twitter) data, several words carry mismatched polarity when applied to healthcare app reviews. Based on word-distribution audits comparing Rating 1-2 against Rating 5 reviews, the following score adjustments were applied:
 
-| Kategori | Contoh Kata | Skor Awal InSet | Skor Koreksi | Justifikasi Domain |
+| Category | Example Words | Initial InSet Score | Calibrated Score | Domain Justification |
 | :--- | :--- | :---: | :---: | :--- |
-| **Koreksi Positif** | `membantu`, `bagus`, `sangat`, `mudah`, `mantap` | `-4` s.d. `-1` / *(tidak ada)* | **`+2` s.d. `+5`** | Dominan pada ulasan bintang 5 (`membantu`: 20,9% di Rating 5 vs 1,4% di Rating 1–2) |
-| **Koreksi Negatif** | `lambat`, `kecewa`, `payah`, `dipersulit`, `gangguan` | `+1` / *(tidak ada)* | **`-1` s.d. `-4`** | Ekspresi keluhan yang terkonsentrasi pada ulasan Rating 1–2 |
-| **Kata Dinetralkan** | `aplikasi`, `login`, `logout`, `masuk`, `periksa` | `-5` s.d. `+2` | **`0`** | Kata topik atau istilah teknis sistem tanpa muatan sentimen langsung |
-| **Frasa Negatif Tetap** | `tidak bisa`, `tidak dapat`, `belum bisa`, `tidak ada` | `0` *(jika terpisah)* | **`-3` / `-2`** | Dihitung sebagai satu kesatuan frasa agar sinyal keluhan tidak hilang |
-| **Penanganan Negasi** | `tidak`, `bukan`, `belum`, `tanpa`, `kurang`, `jangan`, `malah`, `padahal`, `tapi` | — | **Inversi (`× -1`)** | Membalik skor kata positif dalam jangkauan **≤ 2 kata** sebelumnya (contoh: `"bukan mudah"` → `-3`) |
+| **Positive Calibration** | `membantu`, `bagus`, `sangat`, `mudah`, `mantap` | `-4` to `-1` / *(missing)* | **`+2` to `+5`** | Dominant in 5-star reviews (`membantu`: 20.9% in Rating 5 vs 1.4% in Rating 1-2) |
+| **Negative Calibration** | `lambat`, `kecewa`, `payah`, `dipersulit`, `gangguan` | `+1` / *(missing)* | **`-1` to `-4`** | Complaint expressions concentrated in Rating 1-2 reviews |
+| **Neutralized Terms** | `aplikasi`, `login`, `logout`, `masuk`, `periksa` | `-5` to `+2` | **`0`** | Neutral topic words or system terms with no inherent sentiment |
+| **Fixed Negative Phrases** | `tidak bisa`, `tidak dapat`, `belum bisa`, `tidak ada` | `0` *(when split)* | **`-3` / `-2`** | Scored as a single phrase unit so complaint signals are preserved |
+| **Negation Handling** | `tidak`, `bukan`, `belum`, `tanpa`, `kurang`, `jangan`, `malah`, `padahal`, `tapi` | - | **Inversion (`× -1`)** | Flips positive word scores within a window of **≤ 2 preceding words** (e.g., `"bukan mudah"` → `-3`) |
 
 </details>
 
 <details>
-<summary><strong>03. Konfigurasi TF-IDF Bigram & Multinomial Naive Bayes</strong></summary>
+<summary><strong>03. TF-IDF Bigram & Multinomial Naive Bayes Configuration</strong></summary>
 
 <br />
 
 ```python
-# Ekstraksi Fitur TF-IDF Bigram
+# TF-IDF Bigram Feature Extraction
 vectorizer = TfidfVectorizer(
     ngram_range=(2, 2),
     min_df=2,
@@ -153,7 +159,7 @@ vectorizer = TfidfVectorizer(
     norm="l2",
 )
 
-# Pelatihan Model Multinomial Naive Bayes
+# Multinomial Naive Bayes Model Training
 model = MultinomialNB(alpha=1.0)
 ```
 
@@ -161,77 +167,77 @@ model = MultinomialNB(alpha=1.0)
 
 ---
 
-## Ringkasan Dataset
+## Dataset Summary
 
-Data diperoleh melalui *scraping* otomatis menggunakan `google-play-scraper` pada paket resmi **`app.bpjs.mobile`** di Google Play Store periode **Januari 2025 – Januari 2026** (13 bulan). Dari **63.766** ulasan mentah, dilakukan penyaringan bahasa non-Indonesia (`-303`), penghapusan teks kosong pasca *pre-processing* (`-585`), dan pembuangan ulasan berskor nol pada *Hybrid Labeling* (`-2.898`), menghasilkan **59.980 ulasan berlabel**.
+Reviews were collected automatically via `google-play-scraper` from the official **`app.bpjs.mobile`** package on Google Play Store covering **January 2025 - January 2026** (13 months). Starting from **63,766** raw reviews, non-Indonesian reviews (`-303`), empty post-preprocessing rows (`-585`), and zero-score neutral entries (`-2,898`) were filtered out, resulting in **59,980 labeled reviews**.
 
-### Distribusi Label Akhir *Hybrid Labeling* per Rating
+### Final *Hybrid Labeling* Distribution by Star Rating
 
-| Rating | Negatif | Positif | Total Ulasan | Proporsi | Catatan Distribusi |
+| Star Rating | Negative | Positive | Total Reviews | Share | Distribution Notes |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Bintang 1** | `20.335` (100%) | `0` (0%) | **20.335** | 34% | Langsung ditetapkan sebagai Negatif |
-| **Bintang 2** | `2.550` (100%) | `0` (0%) | **2.550** | 4% | Langsung ditetapkan sebagai Negatif |
-| **Bintang 3** | `1.800` (89%) | `213` (11%) | **2.013** | 3% | Mayoritas rating menengah berisi keluhan |
-| **Bintang 4** | `1.139` (41%) | `1.633` (59%) | **2.772** | 5% | Proporsi kritik & apresiasi cukup berimbang |
-| **Bintang 5** | `2.686` (8%) | `29.624` (92%) | **32.310** | 54% | **2.686 ulasan bintang 5 terdeteksi berisi keluhan** |
-| **Total** | **`28.510` (47,53%)** | **`31.470` (52,47%)** | **`59.980`** | **100%** | Distribusi kelas akhir relatif seimbang |
+| **1 Star** | `20,335` (100%) | `0` (0%) | **20,335** | 34% | Directly assigned as Negative |
+| **2 Stars** | `2,550` (100%) | `0` (0%) | **2,550** | 4% | Directly assigned as Negative |
+| **3 Stars** | `1,800` (89%) | `213` (11%) | **2,013** | 3% | Majority of mid-tier ratings express complaints |
+| **4 Stars** | `1,139` (41%) | `1,633` (59%) | **2,772** | 5% | Balanced mix of constructive criticism and praise |
+| **5 Stars** | `2,686` (8%) | `29,624` (92%) | **32,310** | 54% | **2,686 five-star reviews detected as complaints** |
+| **Total** | **`28,510` (47.53%)** | **`31,470` (52.47%)** | **`59,980`** | **100%** | Well-balanced final binary class distribution |
 
 > [!NOTE]
-> Temuan bahwa **8% ulasan bintang 5** dan **89% ulasan bintang 3** bermuatan sentimen negatif membuktikan bahwa *Hybrid Labeling* mampu mengoreksi inkonsistensi antara angka rating dan isi teks ulasan aktual.
+> Discovering that **8% of 5-star reviews** and **89% of 3-star reviews** carry negative sentiment demonstrates that *Hybrid Labeling* effectively corrects mismatches between numeric ratings and actual review text.
 
 ---
 
-## Evaluasi dan Hasil Model
+## Model Evaluation and Results
 
-### 1. Perbandingan Metrik Performa
+### 1. Performance Metrics Comparison
 
-| Metrik Evaluasi | Data Training (`47.984`) | Data Testing (`11.996`) | Selisih (Train − Test) | Validasi Data Baru Jun 2026 (`3.417` berlabel) |
+| Evaluation Metric | Training Set (`47,984`) | Test Set (`11,996`) | Gap (Train - Test) | Out-of-Time Validation Jun 2026 (`3,417` labeled) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Accuracy** | `95,11%` | **`94,38%`** | `0,73%` | `93,74%` |
-| **Precision** | `91,99%` | **`91,15%`** | `0,84%` | `90,80%` |
-| **Recall** | `99,32%` | **`98,89%`** | `0,43%` | `96,37%` |
-| **F1-Score** | `95,52%` | **`94,86%`** | `0,66%` | `93,50%` |
-| **ROC-AUC** | — | **`0,965`** | — | — |
+| **Accuracy** | `95.11%` | **`94.38%`** | `0.73%` | `93.74%` |
+| **Precision** | `91.99%` | **`91.15%`** | `0.84%` | `90.80%` |
+| **Recall** | `99.32%` | **`98.89%`** | `0.43%` | `96.37%` |
+| **F1-Score** | `95.52%` | **`94.86%`** | `0.66%` | `93.50%` |
+| **ROC-AUC** | - | **`0.965`** | - | - |
 
 > [!TIP]
-> Selisih seluruh metrik antara Data Training dan Data Testing berada **di bawah 1 poin persentase** (`0,43%` – `0,84%`), menunjukkan model tidak mengalami *overfitting* dan tetap konsisten saat diuji pada data ulasan baru di luar dataset pelatihan.
+> The train-test gap across every metric stays **below 1 percentage point** (`0.43%` - `0.84%`), confirming strong generalization without overfitting, further validated on unseen June 2026 review data.
 
-### 2. Confusion Matrix (Data Testing — `11.996` Ulasan)
+### 2. Confusion Matrix (Test Set: `11,996` Reviews)
 
-| | Prediksi Negatif | Prediksi Positif |
+| | Predicted Negative | Predicted Positive |
 | :--- | :---: | :---: |
-| **Aktual Negatif** | **TN = `5.098`** | FP = `604` |
-| **Aktual Positif** | FN = `70` | **TP = `6.224`** |
+| **Actual Negative** | **TN = `5,098`** | FP = `604` |
+| **Actual Positive** | FN = `70` | **TP = `6,224`** |
 
-### 3. Top Bigram Dominan (Bobot Rata-rata TF-IDF)
+### 3. Top Dominant Bigrams (Mean TF-IDF Weight)
 
-| Peringkat | Top Bigram Positif | Bobot TF-IDF | Top Bigram Negatif | Bobot TF-IDF |
+| Rank | Top Positive Bigrams | TF-IDF Weight | Top Negative Bigrams | TF-IDF Weight |
 | :---: | :--- | :---: | :--- | :---: |
-| **1** | `sangat membantu` | `0,129227` | `tidak bisa` | `0,047393` |
-| **2** | `sangat bagus` | `0,016666` | `aplikasi tidak` | `0,017573` |
-| **3** | `aplikasi sangat` | `0,016233` | `kode otp` | `0,014657` |
-| **4** | `sangat mudah` | `0,012335` | `verifikasi wajah` | `0,012732` |
-| **5** | `sangat baik` | `0,012209` | `otp tidak` | `0,011032` |
-| **6** | `sangat bermanfaat` | `0,011647` | `tolong perbaiki` | `0,010207` |
-| **7** | `bagus sangat` | `0,007460` | `gagal terus` | `0,010172` |
+| **1** | `sangat membantu` *(very helpful)* | `0.129227` | `tidak bisa` *(cannot)* | `0.047393` |
+| **2** | `sangat bagus` *(very good)* | `0.016666` | `aplikasi tidak` *(app does not)* | `0.017573` |
+| **3** | `aplikasi sangat` *(app very)* | `0.016233` | `kode otp` *(OTP code)* | `0.014657` |
+| **4** | `sangat mudah` *(very easy)* | `0.012335` | `verifikasi wajah` *(face verification)* | `0.012732` |
+| **5** | `sangat baik` *(very well)* | `0.012209` | `otp tidak` *(OTP not)* | `0.011032` |
+| **6** | `sangat bermanfaat` *(very useful)* | `0.011647` | `tolong perbaiki` *(please fix)* | `0.010207` |
+| **7** | `bagus sangat` *(really great)* | `0.007460` | `gagal terus` *(keeps failing)* | `0.010172` |
 
-Berdasarkan distribusi bobot TF-IDF Bigram di atas, keluhan pengguna Mobile JKN terkonsentrasi pada kendala teknis akses dan autentikasi—terutama **pengiriman kode OTP**, **verifikasi wajah**, **kegagalan login / logout otomatis**, dan **kendala pendaftaran antrean daring**.
+Based on the TF-IDF Bigram weights above, Mobile JKN user complaints are concentrated around access and authentication friction, especially **OTP code delivery**, **face verification**, **login failures / forced logouts**, and **online healthcare queue registration**.
 
 ---
 
-## Fitur Dashboard Interaktif
+## Interactive Dashboard Features
 
-Aplikasi web dikembangkan dengan **Streamlit** mengusung antarmuka *dark-adaptive glassmorphism*, tipografi *Plus Jakarta Sans* & *Space Grotesk*, tata letak responsif (*desktop* & *mobile* dengan *auto-close sidebar drawer*), serta **Filter Rentang Waktu Global** (`Jan 25` – `Jan 26`) yang memperbarui visualisasi secara dinamis.
+The web application is built with **Streamlit**, featuring a *dark-adaptive glassmorphism* interface, *Plus Jakarta Sans* & *Space Grotesk* typography, responsive layout (*desktop* & *mobile* with an *auto-close sidebar drawer*), and a **Global Date Range Filter** (`Jan 25` - `Jan 26`) that dynamically updates all visualizations.
 
-**Akses langsung:** [dashboard-mobilejkn.streamlit.app](https://dashboard-mobilejkn.streamlit.app/)
+**Live App:** [dashboard-mobilejkn.streamlit.app](https://dashboard-mobilejkn.streamlit.app/)
 
-| No | Modul | Fitur & Visualisasi |
+| No | Module | Features & Visualizations |
 | :---: | :--- | :--- |
-| **01** | **Halaman Utama** *(Ringkasan Eksekutif)* | Kartu KPI (Total Ulasan, Positif, Negatif), grafik **Tren Bulanan** (13 bulan), **Donut Chart** Komposisi Sentimen, dan metrik performa model pada data uji. |
-| **02** | **Visualisasi Dataset** *(Statistik Dataset)* | *Pie Chart* proporsi sentimen, *Bar Chart* volume ulasan per label, **Distribusi Rating Pengguna (1–5 Bintang)**, serta rincian split *Data Training (80%)* dan *Data Testing (20%)*. |
-| **03** | **Visualisasi TF-IDF Bigram** *(Pembobotan Kata)* | *Horizontal Bar Chart* **Top 20 Bigram** Positif & Negatif, **Word Cloud** per kelas, klasifikasi **Kategori Masalah Pengguna** (*Login & Akun*, *Error & Bug*, *Performa*, *Sulit Digunakan*, *Layanan & Fitur*), serta **tabel pencarian interaktif kata kunci Bigram**. |
-| **04** | **Evaluasi Model** *(Evaluasi & Model)* | *Heatmap* **Confusion Matrix** (Training & Testing), **Kurva ROC (`AUC = 0,965`)**, grafik **Kata Paling Berpengaruh** (*Selisih Log-Probability* Positif − Negatif), serta kartu metrik komparatif. |
-| **05** | **Prediksi Sentimen** *(Prediksi & Pelabelan Otomatis)* | Unggah file **`.xlsx`** ulasan baru (maks. 10 MB), eksekusi otomatis *pre-processing* + *Hybrid Labeling* + prediksi `MultinomialNB`, kartu metrik evaluasi, pratinjau tabel & riwayat unggahan, Word Cloud, serta tombol **Unduh Laporan PDF** dan **Unduh Hasil Prediksi (`.xlsx`)**. |
+| **01** | **Executive Overview** *(Halaman Utama)* | KPI cards (Total, Positive, Negative Reviews), **13-Month Sentiment Trend** chart, **Sentiment Composition Donut Chart**, and test-set model metrics. |
+| **02** | **Dataset Analytics** *(Visualisasi Dataset)* | Sentiment proportion *Pie Chart*, label volume *Bar Chart*, **User Rating Distribution (1-5 Stars)**, and *Training (80%)* vs *Testing (20%)* split breakdown. |
+| **03** | **TF-IDF Bigram Explorer** *(Visualisasi TF-IDF Bigram)* | **Top 20 Positive & Negative Bigrams** *Horizontal Bar Charts*, class-specific **Word Clouds**, **User Issue Categories** (*Login & Account*, *Errors & Bugs*, *Performance*, *Usability*, *Services & Features*), and an **interactive Bigram keyword search table**. |
+| **04** | **Model Evaluation** *(Evaluasi Model)* | **Confusion Matrix Heatmaps** (Training & Testing), **ROC Curve (`AUC = 0.965`)**, **Most Influential Features** chart (*Log-Probability Difference* Positive - Negative), and comparative metric cards. |
+| **05** | **Batch Sentiment Prediction** *(Prediksi Sentimen)* | Upload new **`.xlsx`** review files (max 10 MB), run automated *pre-processing* + *Hybrid Labeling* + `MultinomialNB` inference, view evaluation cards, table preview, upload history, Word Cloud, plus **Download PDF Report** and **Download Predictions (`.xlsx`)** buttons. |
 
 ---
 
@@ -239,7 +245,7 @@ Aplikasi web dikembangkan dengan **Streamlit** mengusung antarmuka *dark-adaptiv
 
 <div align="center">
 
-| Layer | Teknologi & Pustaka |
+| Layer | Technologies & Libraries |
 | :--- | :--- |
 | **Core Language** | ![Python](https://img.shields.io/badge/Python_3.13-0F172A?style=for-the-badge&logo=python&logoColor=3776AB) |
 | **Machine Learning & Data** | ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-0F172A?style=for-the-badge&logo=scikitlearn&logoColor=F7931E) ![Pandas](https://img.shields.io/badge/Pandas-0F172A?style=for-the-badge&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-0F172A?style=for-the-badge&logo=numpy&logoColor=4DABCF) ![Joblib](https://img.shields.io/badge/Joblib-0F172A?style=for-the-badge&logo=python&logoColor=10B981) |
@@ -251,39 +257,41 @@ Aplikasi web dikembangkan dengan **Streamlit** mengusung antarmuka *dark-adaptiv
 
 ---
 
-## Struktur Repositori
+## Repository Structure
 
 ```text
 skripsi-dashboard-sentimen/
-├── dashboard_streamlit.py   # Aplikasi utama Streamlit (5 modul, UI glassmorphism, ekspor PDF & XLSX)
-├── preprocessing.py         # Pipeline 6 tahap text preprocessing Bahasa Indonesia
-├── naive_bayes_model.pkl    # Model terlatih Multinomial Naive Bayes (alpha=1.0)
-├── tfidf_vectorizer.pkl     # Vectorizer TF-IDF Bigram (15.000 fitur, normalisasi L2)
-├── df_labeled.xlsx          # Dataset bersih hasil Hybrid Labeling (59.980 ulasan)
-├── kamus_alay.csv           # Kamus Colloquial Indonesian Lexicon
-├── requirements.txt         # Daftar dependensi library Python
-├── logo bpjs.png            # Aset logo resmi BPJS Kesehatan
-├── logo bpjs putih.png      # Varian logo BPJS Kesehatan warna putih
-├── logo jkn.png             # Aset logo aplikasi Mobile JKN
-└── .devcontainer/           # Konfigurasi dev container untuk Codespaces / VS Code
+├── README.md                # Documentation (English)
+├── README.id.md             # Documentation (Bahasa Indonesia)
+├── dashboard_streamlit.py   # Main Streamlit app (5 modules, glassmorphism UI, PDF & XLSX export)
+├── preprocessing.py         # 6-stage Indonesian text preprocessing pipeline
+├── naive_bayes_model.pkl    # Trained Multinomial Naive Bayes model (alpha=1.0)
+├── tfidf_vectorizer.pkl     # Fitted TF-IDF Bigram vectorizer (15,000 features, L2 norm)
+├── df_labeled.xlsx          # Clean dataset from Hybrid Labeling (59,980 reviews)
+├── kamus_alay.csv           # Colloquial Indonesian Lexicon slang dictionary
+├── requirements.txt         # Python dependency list
+├── logo bpjs.png            # Official BPJS Kesehatan logo
+├── logo bpjs putih.png      # White variant of BPJS Kesehatan logo
+├── logo jkn.png             # Mobile JKN application logo
+└── .devcontainer/           # Dev container configuration for Codespaces / VS Code
 ```
 
 ---
 
-## Instalasi dan Cara Menjalankan
+## Installation and Usage
 
-### Prasyarat
-- **Python 3.10+** (direkomendasikan **Python 3.13**)
-- **Git** dan **pip**
+### Prerequisites
+- **Python 3.10+** (**Python 3.13** recommended)
+- **Git** and **pip**
 
-### Menjalankan Secara Lokal
+### Running Locally
 
 ```bash
-# 1. Clone repositori
+# 1. Clone the repository
 git clone https://github.com/ravaelchessario24/skripsi-dashboard-sentimen.git
 cd skripsi-dashboard-sentimen
 
-# 2. Buat dan aktifkan virtual environment (disarankan)
+# 2. Create and activate a virtual environment (recommended)
 python -m venv venv
 
 # Windows (PowerShell)
@@ -291,18 +299,18 @@ python -m venv venv
 # macOS / Linux
 source venv/bin/activate
 
-# 3. Instal dependensi
+# 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Jalankan dashboard Streamlit
+# 4. Launch the Streamlit dashboard
 streamlit run dashboard_streamlit.py
 ```
 
-Aplikasi akan berjalan secara lokal pada **`http://localhost:8501`**.
+The application will be available locally at **`http://localhost:8501`**.
 
-### Format File Unggahan untuk Modul Prediksi Sentimen (`.xlsx`)
+### Upload File Format for Batch Sentiment Prediction (`.xlsx`)
 
-File Excel yang diunggah (maksimal **10 MB**) wajib menyertakan kolom `ulasan` dan `rating`:
+Uploaded Excel files (max **10 MB**) must include `ulasan` and `rating` columns:
 
 | `ulasan` | `rating` |
 | :--- | :---: |
@@ -312,27 +320,27 @@ File Excel yang diunggah (maksimal **10 MB**) wajib menyertakan kolom `ulasan` d
 
 ---
 
-## Informasi Akademik dan Penulis
+## Academic Information and Citation
 
 <table>
   <tr>
-    <td><strong>Judul Skripsi</strong></td>
+    <td><strong>Thesis Title</strong></td>
     <td>Analisis Sentimen Ulasan Pengguna Aplikasi Mobile JKN (BPJS Kesehatan) pada Google Play Store dengan Algoritma Naive Bayes Classifier Menggunakan Python</td>
   </tr>
   <tr>
-    <td><strong>Penulis</strong></td>
-    <td><strong>Muhammad Ravael Chessario Ramdoni</strong> (NIM: <code>2259201010</code>)</td>
+    <td><strong>Author</strong></td>
+    <td><strong>Muhammad Ravael Chessario Ramdoni</strong> (Student ID: <code>2259201010</code>)</td>
   </tr>
   <tr>
-    <td><strong>Program Studi</strong></td>
-    <td>S-1 Teknologi Informasi — Fakultas Teknik dan Desain</td>
+    <td><strong>Study Program</strong></td>
+    <td>B.Sc. in Information Technology, Faculty of Engineering and Design</td>
   </tr>
   <tr>
-    <td><strong>Institusi</strong></td>
+    <td><strong>Institution</strong></td>
     <td>Institut Teknologi dan Bisnis Ahmad Dahlan Jakarta (2026)</td>
   </tr>
   <tr>
-    <td><strong>Dosen Pembimbing</strong></td>
+    <td><strong>Supervisors</strong></td>
     <td>
       1. Diana Yusuf, S.Kom., M.Kom.<br/>
       2. Fahrul Razi, S.Kom., M.Kom.
@@ -340,7 +348,7 @@ File Excel yang diunggah (maksimal **10 MB**) wajib menyertakan kolom `ulasan` d
   </tr>
 </table>
 
-### Sitasi (BibTeX)
+### Citation (BibTeX)
 
 ```bibtex
 @thesis{ramdoni2026mobilejkn,
@@ -348,7 +356,7 @@ File Excel yang diunggah (maksimal **10 MB**) wajib menyertakan kolom `ulasan` d
   title   = {Analisis Sentimen Ulasan Pengguna Aplikasi Mobile JKN (BPJS Kesehatan) pada Google Play Store dengan Algoritma Naive Bayes Classifier Menggunakan Python},
   school  = {Institut Teknologi dan Bisnis Ahmad Dahlan Jakarta},
   year    = {2026},
-  type    = {Skripsi S-1 Program Studi Teknologi Informasi},
+  type    = {Undergraduate Thesis, Information Technology},
   url     = {https://github.com/ravaelchessario24/skripsi-dashboard-sentimen}
 }
 ```
